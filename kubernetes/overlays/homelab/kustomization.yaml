@@ -6,7 +6,6 @@ resources:
   - gex-app-config.yaml
   - gex-secrets-sealed.yaml
   - gex-ghcr-pull-secret-sealed.yaml
-  - lan-only.yaml
   - ingress.yaml
 images:
   - name: ghcr.io/jphillips05/edge-gex-lab
