@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gex
+  namespace: gex
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  # ponytail: RWO PVC cannot mount on two pods during RollingUpdate.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: gex
+  template:
+    metadata:
+      labels:
+        app: gex
+    spec:
+      imagePullSecrets:
+        - name: gex-ghcr-pull-secret
+      containers:
+        - name: gex
+          image: ghcr.io/jphillips05/edge-gex-lab:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8240
+              name: http
+          envFrom:
+            - configMapRef:
+                name: gex-app-config
+            - secretRef:
+                name: gex-secrets
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+              httpHeaders:
+                - name: Host
+                  value: gex.jasonphillips.dev
+            initialDelaySeconds: 3
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+              httpHeaders:
+                - name: Host
+                  value: gex.jasonphillips.dev
+            initialDelaySeconds: 10
+            periodSeconds: 20
+            timeoutSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: gex-data

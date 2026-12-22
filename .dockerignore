@@ -1,0 +1,17 @@
+.git
+.gitignore
+.venv
+venv
+.env
+data
+web/node_modules
+web/dist
+**/__pycache__
+**/*.pyc
+.pytest_cache
+*.db
+*.db-wal
+*.db-shm
+kubernetes
+docs
+tests

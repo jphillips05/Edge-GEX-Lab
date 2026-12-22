@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gex-app-config
+  namespace: gex
+data:
+  GEXLAB_PORT: "8240"
+  GEXLAB_ALLOWED_HOSTS: "gex.jasonphillips.dev"
+  GEXLAB_NO_UPDATE_CHECK: "1"
+  GEXLAB_SCHWAB: "0"

@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gex
+  namespace: gex
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.middlewares: gex-lan-only@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: gex.jasonphillips.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: gex
+                port:
+                  number: 8240

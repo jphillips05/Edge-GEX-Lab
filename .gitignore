@@ -26,3 +26,8 @@ web/dist/
 
 # export marker (local only)
 .public-export
+
+# Cluster secrets / deploy keys (never commit private material)
+kubernetes/overlays/homelab/.env
+kubernetes/certs/*
+!kubernetes/certs/*.pub
