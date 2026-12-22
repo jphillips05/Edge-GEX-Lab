@@ -70,7 +70,7 @@ class SourcePref(BaseModel):
 
 @app.post("/api/sources/pref")
 def source_pref(body: SourcePref):
-    """Pick the live map's source for a ticker with a choice (SPX: auto, schwab, alpaca). JSON only."""
+    """Pick the live map's source: SPX, SPY, QQQ, or STOCKS for every other stock (auto, schwab, alpaca). JSON only."""
     try:
         service.set_source_pref(_ticker(body.ticker), body.source)
     except SourceError as e:

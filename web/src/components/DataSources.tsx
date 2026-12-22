@@ -111,7 +111,7 @@ export function SourcesBanner({ data, hidden, onOpen }: { data: Sources | null; 
     <div className="update-banner warn" role="status">
       <span>
         <b>{s.state === "expiring" ? `Schwab sign-in ends in ${hoursText(s.hours_left)?.replace(" left", "")}.` : "Schwab sign-in ended."}</b>{" "}
-        Schwab asks for a browser sign-in every 7 days. Until then SPX and NDX use the fallback sources.
+        Schwab asks for a browser sign-in every 7 days. Until then every ticker uses its fallback source.
       </span>
       <button type="button" className="btn ghost" onClick={onOpen}>
         Sign in to Schwab
@@ -223,7 +223,7 @@ function SchwabSignIn({ data, onDone }: { data: Sources; onDone: (d: Sources) =>
           </button>
         </li>
       </ol>
-      {ok && <p className="source-ok">Signed in. SPX and NDX switch to Schwab on the next refresh.</p>}
+      {ok && <p className="source-ok">Signed in. Maps switch to Schwab on the next refresh.</p>}
       {err && <p className="source-err">{err}</p>}
       {data.schwab_signin.local_only && (
         <p className="source-note">
@@ -260,7 +260,7 @@ export function SourcesDrawer({
               <tbody>
                 {Object.entries(data.routes).map(([t, src]) => (
                   <tr key={t}>
-                    <th scope="row">{t}</th>
+                    <th scope="row">{t === "STOCKS" ? "Stocks" : t}</th>
                     <td>{src ? SOURCE_NAME[src] ?? src : "No source: set one up below"}</td>
                     <td className="routes-pick">
                       <SourcePicker ticker={t} data={data} onChange={onChange} />
@@ -271,13 +271,13 @@ export function SourcesDrawer({
             </table>
             {data.choices && Object.keys(data.choices).length > 0 && (
               <p className="source-note">
-                Pick a source where a ticker has two. Auto uses Schwab while it is connected. The choice is saved by the
-                lab, so every browser sees the same map.
+                Pick a source where a ticker has two. Stocks is one choice for every stock and ETF you type in. Auto
+                uses Schwab while it is connected. The choice is saved by the lab, so every browser sees the same map.
               </p>
             )}
             <p>
-              Alpaca is the only source you need. Schwab is optional and adds real-time SPX and NDX for anyone with a
-              Schwab account. The recorder and the studies always use the same sources, whatever is connected here.
+              Alpaca is the only source you need. Schwab is optional and adds real-time option chains for every ticker
+              (SPX, NDX, SPY, QQQ and stocks) for anyone with a Schwab account. The recorder and the studies always use the same sources, whatever is connected here.
             </p>
           </section>
           <section>
