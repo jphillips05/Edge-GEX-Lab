@@ -1,0 +1,13 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: cloudflare-api-token
+  namespace: gex
+spec:
+  encryptedData:
+    api-token: AgAYBjDkTFa0LJH9tZC1zxPh3DkfE7GC8ITiT3rG+JSvoAPpuzYRp6FACiG/UNWTcV6Xgyve/yewx5S4e5GfB/rQgxvr25q5yJPA5Uwn94aIPL6E5Q23jiPYUYhsEiexHrjGs9ra4WxiXVq9nb/ynrr1dhvM2/jvwU8f2mLAPYFp3WSgThUNvrnaykRxf7pQmdx4PUS7rM0UoNm9Sj25QVR+TY3+fv4HdcNEc5pU5mwoNwmqQqJthRD+0XGc2t1piyyEvIoJgqkuFjvFQDj8s0QdMGJP8EMSSTNfNU8OVOIo5oX80vLCzUKN1zGpu6EM9B485EvjMeahuh67YqL7t1RD/QVRlbR/KxU7Afxf5vFsC9iiIAzqZ/wVh115PEo2qlhBALF/7U2qOt0SNewGdBPTxcyccC98HV++h0dURtJ4YuUuMHGL4q94BS3pxlDIUyx1huQ0nvS/YmTo50P9/4vtWIfCIFiSWZLiZrZJbhdogfW5jPsuuSGoTant5UXH6o4tIiTFrnEsjAT2VqZCgKZgXNNRsA9faA3PaXV7byFJrpZl5c9DpBZDGLmuVnDGCaDclA/FTudFqMKv8zoihXjATJVM3nPEs6XN2zXxJsQunaHa0jVDVkwR6Qm4izlsy0uruji+mgD9nzCY6gKxVSt7ZzZ5SsZk/V68ZQ4VX7C3smGxbMq7NZqlFmfeZQimWoBbSdY8WSMtl+sNdoN7awHdve4LJKXn803bUmpT11XeYPF4vwr2m/Hz
+  template:
+    metadata:
+      name: cloudflare-api-token
+      namespace: gex

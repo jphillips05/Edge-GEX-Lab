@@ -6,6 +6,8 @@ resources:
   - gex-app-config.yaml
   - gex-secrets-sealed.yaml
   - gex-ghcr-pull-secret-sealed.yaml
+  - cloudflare-api-token-sealed.yaml
+  - letsencrypt-dns.yaml
   - ingress.yaml
 images:
   - name: ghcr.io/jphillips05/edge-gex-lab

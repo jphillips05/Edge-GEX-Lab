@@ -4,9 +4,14 @@ metadata:
   name: gex
   namespace: gex
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    cert-manager.io/issuer: letsencrypt-dns
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - gex.jasonphillips.dev
+      secretName: gex-tls
   rules:
     - host: gex.jasonphillips.dev
       http:
